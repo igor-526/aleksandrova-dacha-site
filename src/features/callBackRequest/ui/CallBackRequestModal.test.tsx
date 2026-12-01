@@ -137,8 +137,8 @@ describe("CallBackRequestModal", () => {
     });
   });
 
-  it("preserves data and shows a generic request error", async () => {
-    sendCallBackRequestMock.mockRejectedValue(new Error("offline"));
+  it.each(["offline", "timeout", "Callback API is not configured"])("preserves data and consent for %s", async (reason) => {
+    sendCallBackRequestMock.mockRejectedValue(new Error(reason));
     render(<CallBackRequestModal />);
     openAndFillForm();
 
@@ -148,5 +148,9 @@ describe("CallBackRequestModal", () => {
       "Не удалось отправить заявку. Попробуйте ещё раз позже.",
     );
     expect((screen.getByLabelText("Имя") as HTMLInputElement).value).toBe(" Анна ");
+    expect((screen.getByLabelText("Телефон") as HTMLInputElement).value).toBe(" +7 999 123-45-67 ");
+    expect((screen.getByLabelText("Комментарий") as HTMLTextAreaElement).value).toBe(" Позвоните вечером ");
+    expect((screen.getByLabelText(/Я согласен с политикой конфиденциальности/) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByRole("button", { name: "Отправить заявку" }) as HTMLButtonElement).disabled).toBe(false);
   });
 });
