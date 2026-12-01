@@ -42,7 +42,29 @@ Compose pass the callback URL as build argument and runtime environment; rebuild
 the image after changing it (runtime environment alone cannot change the browser
 bundle). No `SITE_API_PROXY_TARGET` or callback rewrite is needed.
 
-Leave the callback URL empty until INF/QG verifies RF public listener, tenant
+### GitHub Actions production builds
+
+Configure the **GitHub repository Actions Variable**
+`NEXT_PUBLIC_CALLBACK_API_BASE_URL` with the agreed public RF callback API URL
+(or an environment Variable if the job is explicitly bound to that environment).
+The current workflow has no environment binding, so use the repository Variable.
+This is a public URL embedded in browser assets, **not** a private key or Secret.
+The workflow validates it immediately after checkout, uses it for the native build,
+and passes `${{ vars.NEXT_PUBLIC_CALLBACK_API_BASE_URL }}` as a Docker build arg.
+Docker also checks the same resolver contract before installing dependencies.
+Missing/invalid values stop production CI/image builds without printing the value.
+Existing main API and public selector GitHub Secrets are unchanged.
+
+`.env.example` only documents local setup; it is **not** the production config
+source. Set the GitHub Variable before running CI, then build and deploy a **new
+image** after every URL change. Setting only runtime env cannot update existing
+browser bundles. Local `npm run dev`, autonomous tests and the form still fail
+safely with no callback URL; they do not require production credentials.
+Never put private peer/notify keys in Variables passed to `NEXT_PUBLIC_*` or build
+args. No real production URL has been supplied or configured by this fix.
+
+Leave the callback URL empty for local development, and do not enable production
+intake, until INF/QG verifies RF public listener, tenant
 selector provisioning, CORS POST/OPTIONS (Content-Type and selector header),
 public TLS/ingress/privacy controls and paired notify flow. Example loopback URL
 above is for synthetic local checks only, not a production endpoint. Never enable

@@ -1,3 +1,4 @@
+import { normalizeCallbackApiBaseUrl } from "./callbackApiBaseUrl.mjs";
 import { ApiResult, DetailResponse } from "@/types";
 
 export function addQueryParamsToUrl<T extends Record<string, unknown>>(
@@ -105,18 +106,7 @@ export function resolveApiBaseUrl() {
 
 // Deliberately independent of the CMS/Public Read resolver: never route contacts there.
 export function resolveCallbackApiBaseUrl(): string | null {
-  const value = (process.env.NEXT_PUBLIC_CALLBACK_API_BASE_URL ?? "").trim();
-  try {
-    const url = new URL(value);
-    if (
-      !/^https?:\/\//i.test(value) ||
-      !["http:", "https:"].includes(url.protocol) ||
-      url.username || url.password || value.includes("?") || value.includes("#")
-    ) return null;
-    return ensureApiSuffix(url.href);
-  } catch {
-    return null;
-  }
+  return normalizeCallbackApiBaseUrl(process.env.NEXT_PUBLIC_CALLBACK_API_BASE_URL);
 }
 
 export function resolveEquestrianServiceKey() {

@@ -3,6 +3,13 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
+# Fail before dependency installation and Next.js compilation (no private keys).
+ARG NEXT_PUBLIC_CALLBACK_API_BASE_URL
+ENV NEXT_PUBLIC_CALLBACK_API_BASE_URL=$NEXT_PUBLIC_CALLBACK_API_BASE_URL
+COPY src/api/callbackApiBaseUrl.mjs ./src/api/callbackApiBaseUrl.mjs
+COPY scripts/validate-callback-build-env.mjs ./scripts/validate-callback-build-env.mjs
+RUN node scripts/validate-callback-build-env.mjs
+
 # Копируем файлы для установки зависимостей
 COPY package*.json ./
 COPY tsconfig.json ./
@@ -17,7 +24,6 @@ COPY . .
 
 # Устанавливаем переменные окружения для сборки
 ARG NEXT_PUBLIC_API_BASE_URL
-ARG NEXT_PUBLIC_CALLBACK_API_BASE_URL
 ARG NEXT_PUBLIC_EQUESTRIAN_SERVICE_KEY
 ARG SENTRY_ENABLED=false
 ARG SENTRY_DSN=
@@ -25,7 +31,6 @@ ARG SENTRY_ENVIRONMENT=
 ARG SENTRY_TRACES_SAMPLE_RATE=0
 ARG SENTRY_RELEASE=
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
-ENV NEXT_PUBLIC_CALLBACK_API_BASE_URL=$NEXT_PUBLIC_CALLBACK_API_BASE_URL
 ENV NEXT_PUBLIC_EQUESTRIAN_SERVICE_KEY=$NEXT_PUBLIC_EQUESTRIAN_SERVICE_KEY
 ENV SENTRY_ENABLED=$SENTRY_ENABLED
 ENV SENTRY_DSN=$SENTRY_DSN
