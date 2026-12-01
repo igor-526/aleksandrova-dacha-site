@@ -4,7 +4,7 @@ import {
     GallerySection,
     GallerySectionProps,
     HeroProps,
-    ImageBlock,
+    // ImageBlock,
     MissionProps,
     QuickServicesProps,
     VisitStableCTAProps,
@@ -83,7 +83,7 @@ export const getRidePageData = async (): Promise<RidePageProps> => {
                 description:
                     "Приглашаем взрослых и детей на прогулки и катания на лошадях и пони.",
                 href: "/services/rides/tours",
-                icon: <ImageBlock pathImage="/icons/tour.ico" alt="Конные прогулки" />,
+                // icon: <ImageBlock pathImage="/icons/tour.ico" alt="Конные прогулки" /> — отключено: задача 114.
             },
             {
                 id: "individual",
@@ -91,9 +91,7 @@ export const getRidePageData = async (): Promise<RidePageProps> => {
                 description:
                     "Опытные инструкторы помогут освоить верховую езду с нуля или улучшить навыки.",
                 href: "/services/rides/individual",
-                icon: (
-                    <ImageBlock pathImage="/icons/individual.ico" alt="Индивидуальные занятия" />
-                ),
+                // icon: <ImageBlock pathImage="/icons/individual.ico" alt="Индивидуальные занятия" /> — отключено: задача 114.
             },
             {
                 id: "group",
@@ -101,12 +99,7 @@ export const getRidePageData = async (): Promise<RidePageProps> => {
                 description:
                     "Группы для детей и взрослых. Гибкие абонементы на занятия верховой ездой.",
                 href: "/services/rides/group",
-                icon: (
-                    <ImageBlock
-                        pathImage="/icons/group.ico"
-                        alt="Групповые занятия и абонементы"
-                    />
-                ),
+                // icon: <ImageBlock pathImage="/icons/group.ico" alt="Групповые занятия и абонементы"/> -- отключено: задача 114.
             },
             {
                 id: "sport",
@@ -114,9 +107,7 @@ export const getRidePageData = async (): Promise<RidePageProps> => {
                 description:
                     "Конкур, выездка и другие виды конного спорта. Подготовка к соревнованиям.",
                 href: "/services/rides/sport",
-                icon: (
-                    <ImageBlock pathImage="/icons/sport.ico" alt="Спортивные тренировки" />
-                ),
+                // icon: <ImageBlock pathImage="/icons/sport.ico" alt="Спортивные тренировки" /> — отключено: задача 114.
             },
         ]
     };
