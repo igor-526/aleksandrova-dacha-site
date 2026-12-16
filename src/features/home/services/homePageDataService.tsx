@@ -3,6 +3,7 @@ import {
   MissionProps,
   QuickServicesProps,
   ContactsBlockProps,
+  ImageBlock,
 } from "@/ui";
 import { getSiteSettings } from "@/features/siteSettings";
 
@@ -24,7 +25,7 @@ export const getHomePageData = async () => {
       description:
         "Для любого возраста и уровня подготовки. Прогулки, обучение, спорт.",
       href: "/services/rides",
-      // icon: <ImageBlock pathImage="/icons/ridding.ico" alt="Верховая езда" /> — отключено: задача 114.
+      icon: <ImageBlock pathImage="/icons/ridding.ico" alt="Верховая езда" />,
     },
     {
       id: "farm",
@@ -32,7 +33,7 @@ export const getHomePageData = async () => {
       description:
         "Верблюд, северные олени, козочки, овечки и другие дружелюбные животные.",
       href: "/services/farm",
-      // icon: <ImageBlock pathImage="/icons/farm.ico" alt="Контактная мини-ферма" /> — отключено: задача 114.
+      icon: <ImageBlock pathImage="/icons/farm.ico" alt="Контактная мини-ферма" />,
     },
     {
       id: "rental",
@@ -40,7 +41,7 @@ export const getHomePageData = async () => {
       description:
         "На массовые мероприятия, праздники, свадьбу или для фотосессии.",
       href: "/services/rental",
-      // icon: <ImageBlock pathImage="/icons/rent.ico" alt="Аренда экипажей и животных" /> — отключено: задача 114.
+      icon: <ImageBlock pathImage="/icons/rent.ico" alt="Аренда экипажей и животных" />,
     },
     {
       id: "breeding",
@@ -48,7 +49,7 @@ export const getHomePageData = async () => {
       description:
         "Племенное разведение. Продажа лошадей и пони. Жеребцы на случку. ",
       href: "/breeding",
-      // icon: <ImageBlock pathImage="/icons/sale.ico" alt="Разведение и продажа" /> — отключено: задача 114.
+      icon: <ImageBlock pathImage="/icons/sale.ico" alt="Разведение и продажа" />
     },
   ];
 
